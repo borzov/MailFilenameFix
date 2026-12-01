@@ -1,6 +1,6 @@
 cask "mail-filename-fix" do
-  version "1.1.1"
-  sha256 "d96e7a25ad2eedf3027a0652ef390f52781446ea4821d1f2dc3220c923388e52"
+  version "1.2.0"
+  sha256 "4e5a8f5921deab2b356e82ef8766f01ae6432966ab73974599dd266d91838959"
 
   url "https://github.com/borzov/MailFilenameFix/releases/download/v#{version}/MailFilenameFix-#{version}.zip"
   name "Mail Filename Fix"
