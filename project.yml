@@ -25,6 +25,7 @@ targets:
       properties:
         CFBundleDisplayName: Mail Filename Fix
         CFBundleShortVersionString: 1.1.1
+        CFBundleVersion: 1.1.1
         CFBundleIconFile: AppIcon
         LSApplicationCategoryType: public.app-category.utilities
         LSUIElement: true
@@ -48,6 +49,7 @@ targets:
       properties:
         CFBundleDisplayName: Filename Fix
         CFBundleShortVersionString: 1.1.1
+        CFBundleVersion: 1.1.1
         NSExtension:
           NSExtensionPointIdentifier: com.apple.email.extension
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MailExtension

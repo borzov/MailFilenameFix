@@ -1,7 +1,10 @@
 #!/bin/bash
-# Makes an installed copy of Mail Filename Fix runnable on this Mac without
-# a paid Apple Developer ID: strips the quarantine attribute and re-signs the
-# bundle with a local ad-hoc signature.
+# Prepares an installed copy of Mail Filename Fix to run on this Mac:
+# - If the bundle is already validly signed with a Developer ID certificate,
+#   preserves that signature intact and only clears quarantine if Gatekeeper
+#   has not notarized it yet.
+# - Otherwise (unsigned or development-signed build), strips quarantine and
+#   re-signs the bundle with a local ad-hoc sandboxed signature.
 #
 # This script is bundled into the app itself (Contents/Resources/resign.sh),
 # so every installer — install.sh, the Homebrew cask, or a human in Terminal —
@@ -23,6 +26,16 @@ fi
 }
 APPEX="$APP/Contents/PlugIns/FilenameFixExtension.appex"
 [[ -d "$APPEX" ]] || { echo "resign.sh: extension not found in '$APP'" >&2; exit 1; }
+
+# If already validly signed with a Developer ID certificate, keep the signature
+# intact instead of clobbering it with an ad-hoc signature.
+if codesign --verify --deep --strict "$APP" 2>/dev/null \
+   && codesign -dvv "$APP" 2>&1 | grep -q "Authority=Developer ID Application"; then
+    if ! spctl --assess --type execute "$APP" >/dev/null 2>&1; then
+        xattr -dr com.apple.quarantine "$APP" 2>/dev/null || true
+    fi
+    exit 0
+fi
 
 xattr -dr com.apple.quarantine "$APP" 2>/dev/null || true
 
