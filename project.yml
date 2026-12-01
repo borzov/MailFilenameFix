@@ -28,8 +28,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Mail Filename Fix
-        CFBundleShortVersionString: 1.2.0
-        CFBundleVersion: 1.2.0
+        CFBundleShortVersionString: 1.2.1
+        CFBundleVersion: 1.2.1
         LSApplicationCategoryType: public.app-category.utilities
         NSHumanReadableCopyright: © 2026 Maxim Borzov. MIT License.
     entitlements:
@@ -53,8 +53,8 @@ targets:
       path: Extension/Info.plist
       properties:
         CFBundleDisplayName: Filename Fix
-        CFBundleShortVersionString: 1.2.0
-        CFBundleVersion: 1.2.0
+        CFBundleShortVersionString: 1.2.1
+        CFBundleVersion: 1.2.1
         NSExtension:
           NSExtensionPointIdentifier: com.apple.email.extension
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MailExtension

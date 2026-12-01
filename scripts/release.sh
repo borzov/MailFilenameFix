@@ -60,14 +60,14 @@ echo "==> Packaging"
 mkdir -p dist
 ZIP="dist/MailFilenameFix-$VERSION.zip"
 rm -f "$ZIP"
-ditto -c -k --keepParent "$APP" "$ZIP"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
 
 if [[ -n "${NOTARY_PROFILE:-}" ]]; then
     echo "==> Notarizing with profile: $NOTARY_PROFILE"
     xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
     xcrun stapler staple "$APP"
     rm -f "$ZIP"
-    ditto -c -k --keepParent "$APP" "$ZIP"
+    ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
 fi
 
 SHA256=$(shasum -a 256 "$ZIP" | cut -d' ' -f1)
