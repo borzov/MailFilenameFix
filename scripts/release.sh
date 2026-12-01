@@ -13,6 +13,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CASK="$REPO_ROOT/Casks/mail-filename-fix.rb"
 APP_NAME="Mail Filename Fix.app"
 SIGN_IDENTITY="${SIGN_IDENTITY:-Developer ID Application: Maksim Borzov (4C524G83X7)}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-notary-profile}"
 
 VERSION="${1:-}"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {

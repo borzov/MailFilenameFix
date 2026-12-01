@@ -97,8 +97,9 @@ winmail.dat                                              →   Договор 20
 
 ## Установка
 
-Релизы собираются как Universal Binary (Apple Silicon + Intel) и подписаны
-сертификатом разработчика Apple (`Developer ID Application`, Hardened Runtime).
+Релизы собираются как Universal Binary (Apple Silicon + Intel), подписаны
+сертификатом разработчика Apple (`Developer ID Application`, Hardened Runtime)
+и нотаризованы Apple — Gatekeeper пропускает их без предупреждений.
 
 ### Способ 1: установочный скрипт
 
