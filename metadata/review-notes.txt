@@ -1,0 +1,14 @@
+Mail Filename Fix is a local, offline MailKit extension (MEMessageSecurityHandler) and companion macOS utility that fixes incoming MIME, attachment filename, TNEF (winmail.dat), and character-encoding defects in Apple Mail.
+
+Privacy & Security:
+- Both the host application and the MailKit extension are fully sandboxed with no network entitlements. No email content or metadata ever leaves the user's Mac.
+- Cryptographically signed or encrypted messages (multipart/signed, multipart/encrypted, application/pkcs7-mime) are explicitly detected and returned untouched (nil), so S/MIME and PGP verification are never interfered with.
+- Outgoing message encoding/signing is not claimed (canSign: false, canEncrypt: false).
+
+How to Test (No Account Required):
+1. Launch Mail Filename Fix from Applications.
+2. Switch to the "Inspect & Repair" tab and click any of the three built-in samples ("Broken Filenames", "Outlook winmail.dat", "Garbled Subject & Body") to inspect the before/after repair report, save a fixed .eml, or extract attachments unpacked from winmail.dat.
+3. To test the MailKit extension live in Apple Mail:
+   a. On the "Mail Extension" tab, click "Export Sample .eml…" to save a sample broken email file.
+   b. Open Apple Mail -> Settings -> Extensions and enable "Filename Fix", then restart Apple Mail.
+   c. Open or import the exported sample .eml in Apple Mail to see both broken attachments ("Графика-2026.pdf" and "Счёт_апрель.pdf") rendered with their proper names instead of "????.pdf" and mojibake.

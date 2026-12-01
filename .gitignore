@@ -1,5 +1,6 @@
 MailFilenameFix.xcodeproj/
 DerivedData/
 dist/
+.asc/
 *.icns.iconset/
 .DS_Store

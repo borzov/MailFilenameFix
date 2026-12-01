@@ -31,6 +31,7 @@ targets:
         CFBundleShortVersionString: 1.2.1
         CFBundleVersion: 1.2.1
         LSApplicationCategoryType: public.app-category.utilities
+        ITSAppUsesNonExemptEncryption: false
         NSHumanReadableCopyright: © 2026 Maxim Borzov. MIT License.
     entitlements:
       path: App/App.entitlements
