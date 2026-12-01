@@ -1,6 +1,7 @@
 name: MailFilenameFix
 options:
   bundleIdPrefix: com.borzov
+  developmentLanguage: en
   deploymentTarget:
     macOS: "13.0"
 settings:
@@ -8,39 +9,43 @@ settings:
     DEVELOPMENT_TEAM: 4C524G83X7
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.9"
+  configs:
+    Release:
+      ARCHS: "arm64 x86_64"
+      ONLY_ACTIVE_ARCH: NO
 targets:
   MailFilenameFix:
     type: application
     platform: macOS
     sources:
       - App
-      # bundled so every installer runs the same version-matched re-sign logic
-      - path: scripts/resign.sh
-        buildPhase: resources
+      - Core
     settings:
       base:
         PRODUCT_NAME: Mail Filename Fix
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Mail Filename Fix
         CFBundleShortVersionString: 1.2.0
         CFBundleVersion: 1.2.0
-        CFBundleIconFile: AppIcon
         LSApplicationCategoryType: public.app-category.utilities
-        LSUIElement: true
         NSHumanReadableCopyright: © 2026 Maxim Borzov. MIT License.
     entitlements:
       path: App/App.entitlements
       properties:
         com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
     dependencies:
       - target: FilenameFixExtension
         embed: true
   FilenameFixExtension:
     type: app-extension
     platform: macOS
-    sources: [Extension]
+    sources:
+      - Extension
+      - Core
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.borzov.MailFilenameFix.FilenameFixExtension

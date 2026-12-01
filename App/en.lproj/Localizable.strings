@@ -1,0 +1,51 @@
+"app.subtitle" = "Automatic MIME, encoding & attachment repair for Apple Mail";
+"badge.offline" = "100% Offline • Sandboxed";
+
+"tab.extension" = "Mail Extension";
+"tab.inspector" = "Inspect & Repair";
+
+"setup.title" = "How to Enable";
+"setup.step1" = "Open Apple Mail → Settings → Extensions.";
+"setup.step2" = "Enable \"Filename Fix\".";
+"setup.step3" = "Restart Apple Mail. Keep this app in Applications.";
+"setup.openMail" = "Open Mail";
+"setup.exportSample" = "Export Sample .eml…";
+
+"features.title" = "What It Fixes Automatically";
+"feature.filenames.title" = "Attachment Filenames";
+"feature.filenames.desc" = "RFC 2231 (utf-8''%D0…), \"????.pdf\" fallbacks, split multi-word names, UTF-8 mojibake (Latin-1/CP1252 & CP1251), Unnamed Attachment sync, Windows paths, and NFC normalization.";
+"feature.tnef.title" = "Outlook winmail.dat (TNEF)";
+"feature.tnef.desc" = "Unpacks Microsoft Outlook TNEF containers into standard Mail attachments with full Unicode filenames and MIME types.";
+"feature.headers.title" = "Subject & Sender Headers";
+"feature.headers.desc" = "Repairs raw 8-bit UTF-8, mojibake, language tags, and split multi-byte characters in Subject, From, To, Cc, and Reply-To without altering email addresses.";
+"feature.body.title" = "Body & Calendar Charsets";
+"feature.body.desc" = "Deterministically restores missing or incorrect charsets in text/plain, text/html, and text/calendar (.ics) without modifying body bytes.";
+"feature.safety.title" = "Privacy & Signature Safety";
+"feature.safety.desc" = "Zero network access, zero data collection, server mail untouched. Signed and encrypted messages (S/MIME, PGP) are never modified.";
+
+"inspector.dropTitle" = "Drop an .eml or winmail.dat file here";
+"inspector.dropSubtitle" = "Inspect repairs before/after, export a fixed .eml, or extract winmail.dat attachments.";
+"inspector.openFile" = "Open File…";
+"inspector.trySamples" = "Try built-in sample:";
+
+"sample.brokenFilenames" = "Broken Filenames";
+"sample.outlookWinmail" = "Outlook winmail.dat";
+"sample.garbledHeaderAndBody" = "Garbled Subject & Body";
+
+"report.signed" = "Cryptographically signed or encrypted message — intentionally left untouched.";
+"report.clean" = "No encoding or attachment defects detected.";
+"report.repairedCount" = "%lld issue(s) repaired";
+"report.tnefUnpacked" = "%lld attachment(s) unpacked from winmail.dat";
+"report.before" = "Before";
+"report.after" = "After";
+"report.attachments" = "Attachments (%lld)";
+"report.saveFixed" = "Save Fixed .eml…";
+"report.extractAll" = "Extract Attachments…";
+"report.saveOne" = "Save…";
+"report.savedSuccess" = "Saved successfully.";
+"report.errorRead" = "Could not read the selected file.";
+
+"kind.filename" = "Filename";
+"kind.header" = "Header";
+"kind.bodyCharset" = "Charset";
+"kind.tnef" = "winmail.dat";

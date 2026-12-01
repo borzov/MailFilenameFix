@@ -525,5 +525,23 @@ bm90LWEtdG5lZi1maWxl\r
 """.utf8)
 check("tnef corrupt: untouched", FilenameFixer.fix(corruptTNEF) == nil)
 
+// MARK: - 27. MessageInspector (built-in samples + standalone winmail.dat)
+
+for sample in MessageInspector.Sample.allCases {
+    let report = MessageInspector.inspect(data: sample.makeData(), sourceName: sample.filename)
+    check("inspector sample \(sample.rawValue): repaired", report.wasFixed && !report.findings.isEmpty)
+    if let fixed = report.fixedData {
+        check("inspector sample \(sample.rawValue): idempotent", FilenameFixer.fix(fixed) == nil)
+    }
+}
+
+let standaloneReport = MessageInspector.inspect(data: makeSampleTNEF(), sourceName: "winmail.dat")
+check("inspector standalone TNEF: detected", standaloneReport.isStandaloneTNEF)
+check("inspector standalone TNEF: 2 attachments unpacked", standaloneReport.attachments.count == 2)
+check("inspector standalone TNEF: unicode filename", standaloneReport.attachments.first?.filename == "Договор 2026.pdf")
+
+let signedReport = MessageInspector.inspect(data: signed, sourceName: "signed.eml")
+check("inspector signed: marked protected", signedReport.isProtectedSigned && !signedReport.wasFixed)
+
 print(failures == 0 ? "\nALL TESTS PASSED" : "\n\(failures) FAILURES")
 exit(failures == 0 ? 0 : 1)

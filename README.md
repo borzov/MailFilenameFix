@@ -1,7 +1,7 @@
 # Mail Filename Fix
 
-Расширение для Почты (Mail.app) на macOS, которое на лету исправляет ошибки
-кодировок и вложений во входящих письмах:
+Расширение для Почты (Mail.app) на macOS и автономная утилита диагностики,
+которые исправляют ошибки кодировок и вложений во входящих письмах:
 
 ```
 utf-8''%D0%93%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0-2.png   →   Графика-2.png
@@ -35,7 +35,7 @@ winmail.dat                                              →   Договор 20
 - **Разорванные длинные имена и спецслучаи.** Склеивает имена, разбитые на
   несколько encoded-words (в том числе с разрывом многобайтового символа UTF-8
   пополам между кусками), обрабатывает языковые теги RFC 2231
-  (`=?windows-1251*ru?B?…?=` ), отрезает Windows-пути вида
+  (`=?windows-1251*ru?B?…?=`), отрезает Windows-пути вида
   `C:\Users\...\file.pdf` и нормализует Unicode в NFC (`й`, `ё`).
 
 ### Вложения Outlook (`winmail.dat`)
@@ -62,6 +62,16 @@ winmail.dat                                              →   Договор 20
   расширение детерминистически поправляет `charset` в `Content-Type`, не
   изменяя само тело.
 
+### Утилита проверки и распаковки `.eml` / `winmail.dat`
+
+Само приложение-контейнер (доступно на русском и английском языках) позволяет:
+- перетащить любой файл `.eml` или `winmail.dat` прямо в окно приложения;
+- увидеть наглядный отчёт «Было → Стало» по каждому исправленному заголовку,
+  имени файла, кодировке и вложению;
+- сохранить исправленный `.eml` или извлечь вложения из `winmail.dat` на диск;
+- проверить работу на встроенных демо-примерах в один клик или экспортировать
+  тестовое `.eml` для проверки в Apple Mail.
+
 ## Как это работает
 
 Расширение встраивается в Почту штатным способом (через MailKit,
@@ -70,6 +80,8 @@ winmail.dat                                              →   Договор 20
 
 - письма на сервере не изменяются — исправление происходит только локально при
   отображении на вашем Mac;
+- приложение и расширение работают полностью в App Sandbox, без сетевых прав и
+  без какого-либо сбора данных;
 - сканер разбирает только MIME-заголовки и границы частей (пропуская
   многомегабайтные base64-вложения через SIMD `memchr`), поэтому тело письма
   никогда не затрагивается случайно, а нагрузка на CPU и память минимальна;
@@ -85,9 +97,8 @@ winmail.dat                                              →   Договор 20
 
 ## Установка
 
-Релизы подписаны сертификатом Developer ID (с Hardened Runtime), но пока без
-нотаризации Apple — оба способа ниже автоматически снимают карантин Gatekeeper
-при установке, сохраняя оригинальную подпись разработчика.
+Релизы собираются как Universal Binary (Apple Silicon + Intel) и подписаны
+сертификатом разработчика Apple (`Developer ID Application`, Hardened Runtime).
 
 ### Способ 1: установочный скрипт
 
@@ -97,8 +108,8 @@ winmail.dat                                              →   Договор 20
 curl -fsSL https://raw.githubusercontent.com/borzov/MailFilenameFix/master/install.sh | bash
 ```
 
-Скрипт скачает последний выпуск, установит его в «Программы» и подскажет,
-что делать дальше. Для обновления просто выполните команду ещё раз.
+Скрипт скачает последний выпуск и установит его в «Программы». Для обновления
+просто выполните команду ещё раз.
 
 ### Способ 2: Homebrew
 
@@ -106,10 +117,16 @@ Cask лежит прямо в этом репозитории — подключ
 
 ```sh
 brew tap borzov/mail https://github.com/borzov/MailFilenameFix
-brew install --cask --no-quarantine borzov/mail/mail-filename-fix
+brew install --cask borzov/mail/mail-filename-fix
 ```
 
-Обновление: `brew upgrade --cask --no-quarantine mail-filename-fix`.
+Обновление: `brew upgrade --cask mail-filename-fix`.
+
+### Способ 3: вручную
+
+Скачайте `MailFilenameFix-x.y.z.zip` со страницы
+[Releases](https://github.com/borzov/MailFilenameFix/releases), распакуйте и
+перетащите `Mail Filename Fix.app` в папку «Программы».
 
 ### После установки
 
@@ -136,10 +153,10 @@ xcodebuild -project MailFilenameFix.xcodeproj -scheme MailFilenameFix \
 
 ## Тесты
 
-Ядро (`Extension/MIMEScanner.swift`, `Extension/FilenameFixer.swift`,
-`Extension/EncodedWord.swift`, `Extension/MojibakeRepair.swift`,
-`Extension/HeaderFixer.swift`, `Extension/BodyCharsetFixer.swift`,
-`Extension/TNEFParser.swift`) покрыто автономными тестами — включая проверки
+Общее ядро (`Core/MIMEScanner.swift`, `Core/FilenameFixer.swift`,
+`Core/EncodedWord.swift`, `Core/MojibakeRepair.swift`, `Core/HeaderFixer.swift`,
+`Core/BodyCharsetFixer.swift`, `Core/TNEFParser.swift`,
+`Core/MessageInspector.swift`) покрыто автономными тестами — включая проверки
 идемпотентности, защиты подписанных писем и набора имён/текстов, которые
 трогать нельзя:
 
@@ -153,10 +170,15 @@ scripts/test.sh
 scripts/release.sh 1.2.0
 ```
 
+При наличии профиля нотаризации (`xcrun notarytool store-credentials`):
+
+```sh
+NOTARY_PROFILE=my-profile scripts/release.sh 1.2.0
+```
+
 Скрипт поднимет версию (`CFBundleShortVersionString` и `CFBundleVersion`),
-прогонит тесты, соберёт приложение, упакует его в `dist/` и обновит Homebrew
-cask (версию и sha256). Команды публикации (git push, релиз на GitHub) он
-напечатает в конце — их нужно выполнить вручную.
+прогонит тесты, соберёт Universal-приложение, подпишет его сертификатом
+`Developer ID Application`, упакует в `dist/` и обновит Homebrew cask.
 
 ## Удаление
 

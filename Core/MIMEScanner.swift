@@ -30,11 +30,13 @@ enum MIMEScanner {
         }
 
         func nameString(in data: Data) -> String {
-            String(data: data[nameRange], encoding: .isoLatin1) ?? ""
+            let base = data.startIndex
+            return String(data: data[(base + nameRange.lowerBound)..<(base + nameRange.upperBound)], encoding: .isoLatin1) ?? ""
         }
 
         func valueString(in data: Data) -> String {
-            String(data: data[valueRange], encoding: .isoLatin1) ?? ""
+            let base = data.startIndex
+            return String(data: data[(base + valueRange.lowerBound)..<(base + valueRange.upperBound)], encoding: .isoLatin1) ?? ""
         }
     }
 
@@ -104,16 +106,17 @@ enum MIMEScanner {
         }
         var out = Data()
         out.reserveCapacity(max(newLength, 0))
+        let base = data.startIndex
         var cursor = 0
         for p in clean {
             if p.range.lowerBound > cursor {
-                out.append(data[cursor..<p.range.lowerBound])
+                out.append(data[(base + cursor)..<(base + p.range.lowerBound)])
             }
             out.append(p.replacement)
             cursor = p.range.upperBound
         }
         if cursor < data.count {
-            out.append(data[cursor..<data.count])
+            out.append(data[(base + cursor)..<(base + data.count)])
         }
         return out
     }

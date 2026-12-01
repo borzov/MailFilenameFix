@@ -1,0 +1,51 @@
+"app.subtitle" = "Автоматическое исправление кодировок и вложений для Apple Mail";
+"badge.offline" = "100% офлайн • Sandbox";
+
+"tab.extension" = "Расширение Mail";
+"tab.inspector" = "Проверка и ремонт";
+
+"setup.title" = "Как включить";
+"setup.step1" = "Откройте Почта → Настройки → Расширения.";
+"setup.step2" = "Включите «Filename Fix».";
+"setup.step3" = "Перезапустите Почту. Приложение должно оставаться в «Программах».";
+"setup.openMail" = "Открыть Почту";
+"setup.exportSample" = "Сохранить тестовое .eml…";
+
+"features.title" = "Что исправляется автоматически";
+"feature.filenames.title" = "Имена вложений";
+"feature.filenames.desc" = "RFC 2231 (utf-8''%D0…), заглушки «????.pdf», разорванные длинные имена, кракозябры (Latin-1/CP1252 и CP1251), Unnamed Attachment, Windows-пути и нормализация NFC.";
+"feature.tnef.title" = "Вложения Outlook winmail.dat";
+"feature.tnef.desc" = "Распаковывает контейнеры Microsoft TNEF на лету в обычные вложения с полными Unicode-именами и MIME-типами.";
+"feature.headers.title" = "Темы и имена отправителей";
+"feature.headers.desc" = "Чинит сырой 8-битный UTF-8, кракозябры, теги *lang и разрыв символов в Subject, From, To, Cc и Reply-To, не затрагивая email-адреса.";
+"feature.body.title" = "Кодировки текста и .ics";
+"feature.body.desc" = "Детерминистически исправляет отсутствующий или ложный charset в text/plain, text/html и text/calendar без изменения тела письма.";
+"feature.safety.title" = "Приватность и подписи";
+"feature.safety.desc" = "Без доступа к сети и сбора данных, письма на сервере не меняются. Подписанные и зашифрованные письма (S/MIME, PGP) не затрагиваются.";
+
+"inspector.dropTitle" = "Перетащите сюда файл .eml или winmail.dat";
+"inspector.dropSubtitle" = "Посмотрите исправления «до и после», сохраните починенный .eml или распакуйте вложения из winmail.dat.";
+"inspector.openFile" = "Открыть файл…";
+"inspector.trySamples" = "Попробовать на примере:";
+
+"sample.brokenFilenames" = "Битые имена файлов";
+"sample.outlookWinmail" = "Outlook winmail.dat";
+"sample.garbledHeaderAndBody" = "Битая тема и текст";
+
+"report.signed" = "Письмо имеет цифровую подпись или шифрование — оставлено без изменений.";
+"report.clean" = "Проблем с кодировками и вложениями не обнаружено.";
+"report.repairedCount" = "Исправлено проблем: %lld";
+"report.tnefUnpacked" = "Распаковано вложений из winmail.dat: %lld";
+"report.before" = "Было";
+"report.after" = "Стало";
+"report.attachments" = "Вложения (%lld)";
+"report.saveFixed" = "Сохранить исправленный .eml…";
+"report.extractAll" = "Извлечь вложения…";
+"report.saveOne" = "Сохранить…";
+"report.savedSuccess" = "Файл сохранён.";
+"report.errorRead" = "Не удалось прочитать выбранный файл.";
+
+"kind.filename" = "Имя файла";
+"kind.header" = "Заголовок";
+"kind.bodyCharset" = "Кодировка";
+"kind.tnef" = "winmail.dat";

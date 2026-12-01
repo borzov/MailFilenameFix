@@ -1,10 +1,7 @@
 #!/bin/bash
 # Installer for Mail Filename Fix.
 #
-# Downloads the latest release from GitHub, installs it into /Applications,
-# strips the quarantine attribute and re-signs the app with a local ad-hoc
-# signature, so Gatekeeper treats it like a locally built app. This is what
-# makes distribution possible without a paid Apple Developer ID.
+# Downloads the latest signed release from GitHub and installs it into /Applications.
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/borzov/MailFilenameFix/master/install.sh | bash
@@ -42,24 +39,14 @@ ditto -xk "$TMP/app.zip" "$TMP/unpacked"
 # swallows multibyte characters into the variable name otherwise.
 [[ -d "$TMP/unpacked/$APP_NAME" ]] || die "в архиве не оказалось «${APP_NAME}»."
 
-# Quit a running instance before replacing it (the app is a background agent,
-# so it is usually not running at all).
 osascript -e "quit app \"${APP_NAME%.app}\"" >/dev/null 2>&1 || true
 
 info "Устанавливаю в ${DEST}…"
-SUDO=""
 if ! { rm -rf "$DEST/$APP_NAME" && ditto "$TMP/unpacked/$APP_NAME" "$DEST/$APP_NAME"; } 2>/dev/null; then
     info "Нужны права администратора (пароль вашего пользователя macOS)."
-    SUDO="sudo"
-    $SUDO rm -rf "$DEST/$APP_NAME"
-    $SUDO ditto "$TMP/unpacked/$APP_NAME" "$DEST/$APP_NAME"
+    sudo rm -rf "$DEST/$APP_NAME"
+    sudo ditto "$TMP/unpacked/$APP_NAME" "$DEST/$APP_NAME"
 fi
-
-info "Снимаю карантин и переподписываю локально…"
-# The re-sign logic ships inside the bundle, so it always matches the
-# installed version.
-$SUDO bash "$DEST/$APP_NAME/Contents/Resources/resign.sh" "$DEST/$APP_NAME" \
-    || die "переподпись не удалась."
 
 info "Запускаю приложение, чтобы Почта увидела расширение…"
 open "$DEST/$APP_NAME"
@@ -72,7 +59,7 @@ cat <<'EOF'
      и поставьте галочку напротив «Filename Fix».
   2. Перезапустите Почту.
 
-После этого имена вложений вида «utf-8''%D0%93…» будут отображаться правильно.
+После этого вложения, winmail.dat и битые кодировки будут исправляться автоматически.
 EOF
 
 }

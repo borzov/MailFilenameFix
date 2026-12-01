@@ -37,7 +37,8 @@ enum FilenameFixer {
     )
 
     /// Returns fixed RFC 822 data, or nil if the message needs no fix.
-    static func fix(_ data: Data) -> Data? {
+    static func fix(_ input: Data) -> Data? {
+        let data = input.startIndex == 0 ? input : Data(input)
         var patches: [MIMEScanner.Patch] = []
 
         let safe = MIMEScanner.scan(data) { part in
